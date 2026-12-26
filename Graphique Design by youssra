@@ -1,0 +1,70 @@
+!doctype html>
+<html lang="fr">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"></head>
+<body style="margin:0">
+<title>Graphique Design by Youssra</title>
+<meta name="claude:search" content="Application portfolio en français d'un studio de design graphique. On consulte les services, les catégories du portfolio et on prépare une demande de devis à copier. Fond sombre, barre d'onglets en bas.">
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=Manrope:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#14101f;--card:#211a33;--fg:#f4f0fa;--mute:#b3a9c9;--a:#ff5c8a;--b:#ffc857;color-scheme:dark}
+body{background:var(--bg);color:var(--fg);font:15px/1.55 Manrope,system-ui,sans-serif}
+main{max-width:560px;margin:auto;padding:24px 16px 96px}
+h1,h2{font-family:Syne,system-ui,sans-serif;line-height:1.1;margin:0 0 12px}
+h1{font-size:2.3rem}h1 span{color:var(--a)}
+p{color:var(--mute)}
+.cmyk{display:flex;height:6px;margin:20px 0}.cmyk i{flex:1}
+.card{background:var(--card);padding:16px;border-radius:12px;margin:10px 0}.card p{margin:4px 0 0}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.work{aspect-ratio:4/5;border:2px dashed var(--mute);display:grid;place-items:center;text-align:center;color:var(--mute);padding:8px;border-radius:8px}
+button,input,select,textarea{font:inherit;border-radius:8px;border:1px solid #51456f;background:var(--card);color:var(--fg);padding:10px}
+button{cursor:pointer}button.main,[aria-pressed=true]{background:var(--a);border-color:var(--a);color:#1c0810;font-weight:600}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+form{display:grid;gap:10px}label{display:grid;gap:4px}
+nav{position:fixed;bottom:0;left:0;right:0;display:flex;background:var(--card);padding:8px 8px calc(8px + env(safe-area-inset-bottom,0px))}
+nav button{flex:1;border:0;padding:10px 2px}
+</style>
+<main>
+<section id="accueil">
+<h1>Graphique Design <span>by Youssra</span></h1>
+<p>Des visuels modernes et cinématiques pour les entreprises, les restaurants et les boutiques.</p>
+<div class="cmyk"><i style="background:#22c7e8"></i><i style="background:var(--a)"></i><i style="background:var(--b)"></i><i style="background:#000"></i></div>
+<button class="main" data-go="devis">Demander un devis</button>
+</section>
+<section id="services" hidden>
+<h2>Services</h2>
+<div class="card"><b>Affiches et flyers</b><p>Promotions, événements, menus.</p></div>
+<div class="card"><b>Stories et carrousels</b><p>Contenu pour Instagram.</p></div>
+<div class="card"><b>Montage vidéo et Reels</b><p>Storyboard et montage.</p></div>
+<div class="card"><b>Création de contenu</b><p>Légendes en darija et en français.</p></div>
+</section>
+<section id="portfolio" hidden>
+<h2>Portfolio</h2>
+<div class="chips" id="chips"></div>
+<div class="grid" id="works"></div>
+</section>
+<section id="devis" hidden>
+<h2>Demande de devis</h2>
+<form id="f">
+<label>Votre nom<input id="nom" required></label>
+<label>Service<select id="srv"><option>Affiche ou flyer</option><option>Stories ou carrousel</option><option>Montage vidéo</option><option>Création de contenu</option></select></label>
+<label>Votre projet<textarea id="msg" rows="4" required></textarea></label>
+<button class="main">Préparer le message</button>
+</form>
+<div id="out" class="card" hidden><p id="txt" style="white-space:pre-wrap"></p><button id="copy">Copier</button><p>Envoyez ce message à Youssra en message privé. Rien n'est envoyé automatiquement.</p></div>
+</section>
+</main>
+<nav>
+<button data-go="accueil" aria-pressed="true">Accueil</button><button data-go="services">Services</button><button data-go="portfolio">Portfolio</button><button data-go="devis">Devis</button>
+</nav>
+<script>
+const $=id=>document.getElementById(id);
+function go(n){document.querySelectorAll('section').forEach(s=>s.hidden=s.id!==n);document.querySelectorAll('nav button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.go===n));scrollTo(0,0)}
+document.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>go(b.dataset.go));
+const cats=['Tout','Affiches','Flyers','Stories','Vidéos'];
+function show(c){$('chips').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.textContent===c));
+$('works').innerHTML=cats.slice(1).filter(x=>c==='Tout'||x===c).map(x=>`<div class="work">${x}<br>Travail à ajouter</div>`).join('')}
+cats.forEach(c=>{const b=document.createElement('button');b.textContent=c;b.onclick=()=>show(c);$('chips').append(b)});show('Tout');
+$('f').onsubmit=e=>{e.preventDefault();$('txt').textContent=`Bonjour Youssra, je suis ${$('nom').value}.\nService : ${$('srv').value}\nProjet : ${$('msg').value}`;$('out').hidden=false};
+$('copy').onclick=()=>navigator.clipboard.writeText($('txt').textContent).then(()=>$('copy').textContent='Copié').catch(()=>getSelection().selectAllChildren($('txt')));
+</script>
+</body></html>
